@@ -13,6 +13,13 @@ void Player::startLevel(Cell startPosition, int stones)
     m_stonesLeft = stones;
 }
 
+void Player::setInput(Cell input)
+{
+    m_input = input;
+    if (m_input != Cell{} && m_input == -heading())
+        reverse();
+}
+
 Cell Player::direction(Board&)
 {
     return m_input;

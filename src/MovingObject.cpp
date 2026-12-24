@@ -1,8 +1,6 @@
 #include "MovingObject.h"
 #include "Board.h"
 
-
-
 namespace
 {
     // משאירים שוליים קטנים כדי שהדמות תיכנס למעבר ברוחב משבצת.
@@ -42,6 +40,16 @@ void MovingObject::move(float deltaTime, Board& board)
         setPosition(m_destination);
     else
         setPosition(position() + sf::Vector2f(m_heading) * distance);
+}
+
+void MovingObject::reverse()
+{
+    // באמצע מעבר אפשר לחזור מיד אל התא שממנו יצאנו.
+    if (position() != m_destination)
+    {
+        m_heading = -m_heading;
+        m_destination += sf::Vector2f(m_heading) * tileSize;
+    }
 }
 
 void MovingObject::setStartPosition(Cell startPosition)

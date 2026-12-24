@@ -16,6 +16,7 @@ protected:
     void setStartPosition(Cell startPosition);
     virtual Cell direction(Board& board) = 0;
     Cell heading() const { return m_heading; }
+    void reverse();
     virtual bool wantsToStop() const { return false; }
 
 private:

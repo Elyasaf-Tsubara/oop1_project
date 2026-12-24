@@ -6,7 +6,7 @@ class Player final : public MovingObject
 {
 public:
     explicit Player(Cell startPosition);
-    void setInput(Cell input) { m_input = input; }
+    void setInput(Cell input);
     void startLevel(Cell startPosition, int stones);
     bool canBreakStone() const override { return m_stonesLeft > 0; }
     void useStone();
