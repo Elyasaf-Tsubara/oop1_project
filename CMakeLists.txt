@@ -21,3 +21,12 @@ add_custom_command(TARGET digger_skeleton POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${CMAKE_CURRENT_SOURCE_DIR}/resources/digger_sprites.png"
             "$<TARGET_FILE_DIR:digger_skeleton>/resources/digger_sprites.png")
+
+if(WIN32)
+    # Visual Studio needs the SFML DLLs beside the executable at run time.
+    add_custom_command(TARGET digger_skeleton POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_RUNTIME_DLLS:digger_skeleton>
+                $<TARGET_FILE_DIR:digger_skeleton>
+        COMMAND_EXPAND_LISTS)
+endif()
