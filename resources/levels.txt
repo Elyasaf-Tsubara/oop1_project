@@ -1,4 +1,0 @@
-# Board file, stone allowance, seconds (zero means untimed)
-levels/gallery.txt 2 0
-levels/crossroads.txt 3 95
-levels/vault.txt 4 115
